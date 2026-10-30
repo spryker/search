@@ -12,7 +12,6 @@ use Elastica\Query\BoolQuery;
 use Elastica\Query\Nested;
 use Elastica\Query\Range;
 use Elastica\Query\Term;
-use Elastica\Query\Terms;
 use Generated\Shared\Search\PageIndexMap;
 use Generated\Shared\Transfer\FacetConfigTransfer;
 use Spryker\Shared\Search\SearchConfig;
@@ -40,8 +39,6 @@ class FacetQueryExpanderPluginFilteredQueryTest extends AbstractFacetQueryExpand
 
     public function facetQueryExpanderDataProvider(): array
     {
-        // TODO SC-4438: Should be fixed as tech debt
-        // 'filtered string facets with multiple values' => $this->createFilteredStringFacetDataWithMultipleValues(),
         return [
             'filtered single string facet' => $this->createFilteredStringFacetData(),
             'filtered multiple string facets' => $this->createMultiFilteredStringFacetData(),
@@ -110,28 +107,6 @@ class FacetQueryExpanderPluginFilteredQueryTest extends AbstractFacetQueryExpand
             'foo-param' => 'asdf',
             'bar-param' => 'qwer',
             'baz-param' => 'yxcv',
-        ];
-
-        return [$searchConfig, $expectedQuery, $parameters];
-    }
-
-    protected function createFilteredStringFacetDataWithMultipleValues(): array
-    {
-        $searchConfig = $this->createStringSearchConfig();
-
-        $expectedQuery = (new BoolQuery())
-            ->addFilter((new Nested())
-                ->setPath(PageIndexMap::STRING_FACET)
-                ->setQuery((new BoolQuery())
-                    ->addFilter((new Term())
-                        ->setTerm(PageIndexMap::STRING_FACET_FACET_NAME, 'foo'))
-                    ->addFilter((new Terms(PageIndexMap::STRING_FACET_FACET_VALUE))
-                        ->setTerms(['asdf', 'qwer']))));
-        $parameters = [
-            'foo-param' => [
-                'asdf',
-                'qwer',
-            ],
         ];
 
         return [$searchConfig, $expectedQuery, $parameters];

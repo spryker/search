@@ -89,7 +89,7 @@ class SearchTable extends AbstractTable
 
         foreach ($results as $result) {
             $tableData[] = [
-                static::COL_ID => '<a href="/search/maintenance/key?key=' . $result->getId() . '">' . $result->getId() . '</a>',
+                static::COL_ID => '<a href="/search/maintenance/key?key=' . urlencode((string)$result->getId()) . '">' . htmlspecialchars((string)$result->getId(), ENT_QUOTES, 'UTF-8') . '</a>',
                 static::COL_INDEX => $result->getIndex(),
                 static::COL_TYPE => $result->getType(),
                 static::COL_SCORE => $result->getScore(),
